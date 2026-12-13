@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tideglass Tactics — turn-based tactics</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2317384a'/%3E%3Ccircle cx='8' cy='6' r='3' fill='%23ffd95e'/%3E%3Crect x='6' y='9' width='4' height='6' fill='%23f2ecdc'/%3E%3C/svg%3E">
+<style>
+  html, body { margin: 0; height: 100%; background: #0e2432; overflow: hidden; }
+  #wrap { position: relative; width: 1280px; height: 720px; margin: 0 auto; transform-origin: top center; }
+  #game { display: block; width: 1280px; height: 720px; }
+  .bar { position: absolute; right: 24px; bottom: 14px; display: flex; gap: 10px; }
+  button { font: 700 16px system-ui, sans-serif; color: #fff; background: #2f6fb2; border: 2px solid #8fd0f2;
+           border-radius: 24px; padding: 10px 20px; cursor: pointer; }
+  button:hover { background: #3a84cf; }
+  button:disabled { opacity: 0.45; cursor: default; }
+  #endTurn { background: #2f7d4f; border-color: #7fd89b; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720" aria-label="Tideglass Tactics: a turn-based tactics game on an island grid"></canvas>
+  <div class="bar">
+    <button id="waitBtn" type="button">Wait</button>
+    <button id="helpBtn" type="button">Help</button>
+    <button id="restartBtn" type="button">↻ Restart</button>
+    <button id="endTurn" type="button">End Phase ⏭</button>
+  </div>
+  <p id="status" role="status" aria-live="polite"></p>
+</div>
+<script>
+  // Scale the fixed 1280x720 stage to fit smaller windows.
+  function fitStage() {
+    var s = Math.min(1, window.innerWidth / 1280, window.innerHeight / 720);
+    document.getElementById('wrap').style.transform = 'scale(' + s + ')';
+  }
+  window.addEventListener('resize', fitStage); fitStage();
+</script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
